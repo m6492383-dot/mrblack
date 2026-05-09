@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sterillum Hotel | Chrome Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --blue: #4285F4;
+      --red: #EA4335;
+      --yellow: #FBBC05;
+      --green: #34A853;
+      --gray-50: #F8F9FA;
+      --gray-100: #F1F3F4;
+      --gray-200: #E8EAED;
+      --gray-300: #DADCE0;
+      --gray-600: #5F6368;
+      --gray-800: #3C4043;
+      --gray-900: #202124;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06);
+      --shadow-lg: 0 8px 30px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.06);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    body {
+      font-family: 'Google Sans', 'Roboto', Arial, sans-serif;
+      font-weight: 400;
+      color: var(--gray-800);
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ─── CHROME TAB NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: #fff;
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      height: 56px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--gray-900);
+      font-weight: 500;
+      font-size: 1.15rem;
+      letter-spacing: -0.3px;
+    }
+
+    .chrome-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: conic-gradient(var(--blue) 0deg 90deg, var(--red) 90deg 180deg, var(--yellow) 180deg 270deg, var(--green) 270deg 360deg);
+      flex-shrink: 0;
+    }
+
+    .logo-text span { color: var(--blue); }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      align-items: stretch;
+      height: 100%;
+    }
+
+    .nav-links li {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .nav-links a {
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      text-decoration: none;
+      color: var(--gray-600);
+      font-size: 0.85rem;
+      font-weight: 500;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gray-900);
+      background: var(--gray-50);
+    }
+
+    .nav-links a.active {
+      color: var(--blue);
+      border-bottom-color: var(--blue);
+    }
+
+    .hamburger {
+      display: none;
+      align-items: center;
+      background: none;
+      border: none;
+      padding: 8px;
+      cursor: pointer;
+      color: var(--gray-600);
+    }
+
+    .hamburger svg { display: block; }
+
+    /* ─── HERO ─── */
+    .hero {
+      margin-top: 56px;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(160deg, #fff 0%, var(--gray-50) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40%; left: -20%;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(66,133,244,0.06) 0%, transparent 70%);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%; right: -15%;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(52,168,83,0.05) 0%, transparent 70%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 60px 24px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gray-100);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      color: var(--gray-600);
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      margin-bottom: 28px;
+    }
+
+    .hero-badge .badge-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .hero h1 {
+      font-size: 4.5rem;
+      font-weight: 500;
+      color: var(--gray-900);
+      letter-spacing: -1.5px;
+      margin-bottom: 4px;
+      line-height: 1.1;
+    }
+
+    .hero h1 .hl-blue { color: var(--blue); }
+    .hero h1 .hl-red { color: var(--red); }
+    .hero h1 .hl-yellow { color: var(--yellow); }
+    .hero h1 .hl-green { color: var(--green); }
+
+    .hero-tagline {
+      font-size: 1.15rem;
+      color: var(--gray-600);
+      font-weight: 400;
+      margin-bottom: 36px;
+      letter-spacing: -0.2px;
+    }
+
+    /* ─── OMNIBOX STYLE SEARCH / BOOKING ─── */
+    .omnibox {
+      display: flex;
+      align-items: center;
+      max-width: 640px;
+      margin: 0 auto 20px;
+      background: #fff;
+      border: 1px solid var(--gray-200);
+      border-radius: 28px;
+      padding: 4px 4px 4px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .omnibox:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--gray-300);
+    }
+
+    .omnibox:focus-within {
+      border-color: transparent;
+      box-shadow: 0 1px 6px rgba(32,33,36,0.28);
+    }
+
+    .omnibox-icon {
+      color: var(--gray-600);
+      font-size: 0.85rem;
+      margin-right: 8px;
+      flex-shrink: 0;
+    }
+
+    .omnibox input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-family: 'Google Sans', 'Roboto', sans-serif;
+      font-size: 0.95rem;
+      color: var(--gray-900);
+      background: transparent;
+      padding: 10px 0;
+    }
+
+    .omnibox input::placeholder { color: var(--gray-600); }
+
+    .omnibox-btn {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 24px;
+      padding: 10px 24px;
+      font-family: 'Google Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+      flex-shrink: 0;
+      letter-spacing: 0.2px;
+    }
+
+    .omnibox-btn:hover { background: #3367D6; }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 24px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-family: 'Google Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .hero-btn-primary {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .hero-btn-primary:hover {
+      background: #3367D6;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-btn-secondary {
+      background: var(--gray-100);
+      color: var(--gray-800);
+    }
+
+    .hero-btn-secondary:hover {
+      background: var(--gray-200);
+    }
+
+    /* ─── CHROME DOTS DIVIDER ─── */
+    .chrome-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 16px auto 40px;
+    }
+
+    .chrome-divider .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+    }
+
+    .chrome-divider .dot:nth-child(1) { background: var(--blue); }
+    .chrome-divider .dot:nth-child(2) { background: var(--red); }
+    .chrome-divider .dot:nth-child(3) { background: var(--yellow); }
+    .chrome-divider .dot:nth-child(4) { background: var(--green); }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 80px 0; }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--gray-900);
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--gray-600);
+      font-size: 0.95rem;
+    }
+
+    .section-header .chrome-divider { margin: 12px auto 16px; }
+
+    /* ─── ABOUT ─── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-image {
+      height: 400px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--blue), var(--green));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .about-image .chrome-circle {
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      border: 4px solid rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .about-image::before {
+      content: '';
+      position: absolute;
+      top: -50px; right: -50px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.1);
+    }
+
+    .about-text h3 {
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--gray-900);
+      margin-bottom: 16px;
+      letter-spacing: -0.3px;
+    }
+
+    .about-text p {
+      color: var(--gray-600);
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .about-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 24px;
+    }
+
+    .stat-item {
+      text-align: left;
+    }
+
+    .stat-num {
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: var(--blue);
+      line-height: 1.2;
+    }
+
+    .stat-num.green { color: var(--green); }
+    .stat-num.yellow { color: var(--yellow); }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--gray-600);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ─── ROOMS ─── */
+    .rooms-section { background: var(--gray-50); }
+
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .room-card {
+      background: #fff;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid var(--gray-200);
+    }
+
+    .room-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .room-image {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Google Sans', sans-serif;
+      font-weight: 500;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 0.5px;
+    }
+
+    .room-image.classic { background: linear-gradient(135deg, #4285F4, #34A853); }
+    .room-image.deluxe { background: linear-gradient(135deg, #EA4335, #FBBC05); }
+    .room-image.presidential { background: linear-gradient(135deg, #4285F4, #EA4335); }
+
+    .room-info {
+      padding: 24px;
+    }
+
+    .room-info h3 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--gray-900);
+      margin-bottom: 4px;
+    }
+
+    .room-info .price {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--gray-900);
+      margin-bottom: 8px;
+    }
+
+    .room-info .price small {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--gray-600);
+    }
+
+    .room-info p {
+      color: var(--gray-600);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .room-tags {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .room-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      background: var(--gray-100);
+      color: var(--gray-600);
+    }
+
+    .room-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 20px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: var(--blue);
+      color: #fff;
+      transition: background 0.2s;
+      border: none;
+      cursor: pointer;
+      font-family: 'Google Sans', sans-serif;
+    }
+
+    .room-btn:hover { background: #3367D6; }
+
+    .room-btn.green { background: var(--green); }
+    .room-btn.green:hover { background: #2D9249; }
+
+    /* ─── AMENITIES ─── */
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .amenity-card {
+      background: var(--gray-50);
+      border-radius: var(--radius);
+      padding: 32px 20px;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid var(--gray-200);
+    }
+
+    .amenity-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      background: #fff;
+    }
+
+    .amenity-icon {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 1.4rem;
+    }
+
+    .amenity-icon.blue { background: #E8F0FE; }
+    .amenity-icon.red { background: #FCE8E6; }
+    .amenity-icon.yellow { background: #FEF7E0; }
+    .amenity-icon.green { background: #E6F4EA; }
+
+    .amenity-card h4 {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--gray-900);
+      margin-bottom: 6px;
+    }
+
+    .amenity-card p {
+      font-size: 0.8rem;
+      color: var(--gray-600);
+    }
+
+    /* ─── TESTIMONIAL ─── */
+    .testimonial-section {
+      background: var(--gray-900);
+    }
+
+    .testimonial-section .section-header h2 { color: #fff; }
+    .testimonial-section .section-header p { color: rgba(255,255,255,0.5); }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .testimonial-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: background 0.2s;
+    }
+
+    .testimonial-card:hover { background: rgba(255,255,255,0.1); }
+
+    .testimonial-stars {
+      color: var(--yellow);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+
+    .testimonial-card blockquote {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 16px;
+      font-weight: 300;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .testimonial-avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #fff;
+    }
+
+    .testimonial-avatar.blue { background: var(--blue); }
+    .testimonial-avatar.green { background: var(--green); }
+
+    .testimonial-author span {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ─── CONTACT ─── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .contact-card {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .contact-card h3 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--gray-900);
+      margin-bottom: 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .contact-item-icon {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: #E8F0FE;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue);
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item h4 {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--gray-900);
+      margin-bottom: 2px;
+    }
+
+    .contact-item p {
+      font-size: 0.85rem;
+      color: var(--gray-600);
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      border: 1px solid var(--gray-300);
+      border-radius: var(--radius-sm);
+      font-family: 'Google Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--gray-900);
+      background: #fff;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--blue);
+    }
+
+    .contact-form textarea {
+      height: 120px;
+      resize: vertical;
+    }
+
+    .contact-form button {
+      width: 100%;
+      padding: 12px;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: 'Google Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .contact-form button:hover { background: #3367D6; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--gray-50);
+      border-top: 1px solid var(--gray-200);
+      padding: 40px 0 24px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .footer-brand .logo { margin-bottom: 8px; }
+    .footer-brand p {
+      font-size: 0.8rem;
+      color: var(--gray-600);
+    }
+
+    .footer-col h4 {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--gray-900);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--gray-600);
+      text-decoration: none;
+      margin-bottom: 8px;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: var(--blue); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--gray-200);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom p {
+      font-size: 0.8rem;
+      color: var(--gray-600);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-bottom-links a {
+      font-size: 0.8rem;
+      color: var(--gray-600);
+      text-decoration: none;
+    }
+
+    .footer-bottom-links a:hover { color: var(--blue); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 968px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .rooms-grid { grid-template-columns: 1fr 1fr; }
+      .amenities-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 700px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: #fff;
+        flex-direction: column;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--gray-200);
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-links.open { display: flex; }
+      .nav-links li { display: block; }
+      .nav-links a {
+        padding: 12px 24px;
+        border-bottom: none;
+      }
+      .nav-links a:hover { background: var(--gray-50); }
+
+      .hamburger { display: flex; }
+
+      .hero h1 { font-size: 2.6rem; }
+      .hero-tagline { font-size: 1rem; }
+      .omnibox { flex-direction: column; padding: 12px; border-radius: var(--radius); gap: 8px; }
+      .omnibox input { width: 100%; }
+
+      section { padding: 48px 0; }
+      .section-header h2 { font-size: 1.5rem; }
+
+      .rooms-grid { grid-template-columns: 1fr; }
+      .amenities-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .about-stats { gap: 20px; }
+
+      .footer-top { flex-direction: column; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    /* ─── FADE IN ─── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ─── -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <div class="chrome-dot"></div>
+        <span class="logo-text">Sterillum<span> Hotel</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" class="active">About</a></li>
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#amenities">Amenities</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="4" y1="6" x2="20" y2="6"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="18" x2="20" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Open since 1928
+      </div>
+      <h1>
+        <span class="hl-blue">Ster</span><span class="hl-red">ill</span><span class="hl-yellow">um</span>
+      </h1>
+      <h1 style="font-size:2rem;margin-top:-8px;font-weight:400;">
+        <span class="hl-green">Hotel</span>
+      </h1>
+      <p class="hero-tagline">Where timeless elegance meets modern comfort</p>
+
+      <div class="omnibox">
+        <span class="omnibox-icon">&#128269;</span>
+        <input type="text" placeholder="Check availability or search rooms..." id="heroSearch" onkeydown="if(event.key==='Enter'){event.preventDefault();alert('Searching for &quot;'+this.value+'&quot; — our concierge will be in touch.')}">
+        <button class="omnibox-btn" onclick="const i=document.getElementById('heroSearch');alert('Searching for &quot;'+i.value+'&quot; — our concierge will be in touch.')">Search</button>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#rooms" class="hero-btn hero-btn-primary">View Rooms</a>
+        <a href="#contact" class="hero-btn hero-btn-secondary">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT ─── -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Story</h2>
+        <div class="chrome-divider">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+        <p>A tradition of hospitality since 1928</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-image fade-in">
+          <div class="chrome-circle">&#9733;</div>
+        </div>
+        <div class="about-text fade-in">
+          <h3>A Legacy of Refined Hospitality</h3>
+          <p>Nestled in the heart of the city, Sterillum Hotel has been a beacon of classic elegance for nearly a century. Every corridor tells a story, every room holds a memory, and every guest becomes family.</p>
+          <p>From the crystal chandeliers of our grand lobby to the hand-embroidered linens in each suite, we believe that true luxury lives in the details. Here, time slows down, and every moment is meant to be savored.</p>
+          <div class="about-stats">
+            <div class="stat-item">
+              <div class="stat-num">96</div>
+              <div class="stat-label">Years of Service</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num green">4.8</div>
+              <div class="stat-label">Guest Rating</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num yellow">124</div>
+              <div class="stat-label">Luxury Rooms</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ROOMS ─── -->
+  <section id="rooms" class="rooms-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Rooms &amp; Suites</h2>
+        <div class="chrome-divider">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+        <p>Designed for rest, crafted for dreams</p>
+      </div>
+      <div class="rooms-grid">
+
+        <div class="room-card fade-in">
+          <div class="room-image classic">Classic Room</div>
+          <div class="room-info">
+            <h3>Classic Room</h3>
+            <div class="price">$180 <small>/ night</small></div>
+            <div class="room-tags">
+              <span class="room-tag">1 King Bed</span>
+              <span class="room-tag">City View</span>
+              <span class="room-tag">Free WiFi</span>
+            </div>
+            <p>Elegantly appointed with period furnishings, plush bedding, and warm amber lighting. The perfect retreat for the solo traveler.</p>
+            <button class="room-btn" onclick="alert('Booking request received for Classic Room!')">Book Now</button>
+          </div>
+        </div>
+
+        <div class="room-card fade-in">
+          <div class="room-image deluxe">Deluxe Suite</div>
+          <div class="room-info">
+            <h3>Deluxe Suite</h3>
+            <div class="price">$320 <small>/ night</small></div>
+            <div class="room-tags">
+              <span class="room-tag">2 Queen Beds</span>
+              <span class="room-tag">Panoramic View</span>
+              <span class="room-tag">Sitting Area</span>
+            </div>
+            <p>Expansive views, a separate sitting area, and a marble bathroom with a deep soaking tub. Classic luxury at its finest.</p>
+            <button class="room-btn green" onclick="alert('Booking request received for Deluxe Suite!')">Book Now</button>
+          </div>
+        </div>
+
+        <div class="room-card fade-in">
+          <div class="room-image presidential">Presidential Suite</div>
+          <div class="room-info">
+            <h3>Presidential Suite</h3>
+            <div class="price">$580 <small>/ night</small></div>
+            <div class="room-tags">
+              <span class="room-tag">King + Study</span>
+              <span class="room-tag">Private Terrace</span>
+              <span class="room-tag">Butler Service</span>
+            </div>
+            <p>The crown jewel of Sterillum. A private terrace, butler service, and a grand piano in the living room. Unrivaled opulence.</p>
+            <button class="room-btn" onclick="alert('Booking request received for Presidential Suite!')">Book Now</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── AMENITIES ─── -->
+  <section id="amenities">
+    <div class="container">
+      <div class="section-header">
+        <h2>Amenities</h2>
+        <div class="chrome-divider">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+        <p>Every comfort, thoughtfully considered</p>
+      </div>
+      <div class="amenities-grid">
+
+        <div class="amenity-card fade-in">
+          <div class="amenity-icon blue">&#9733;</div>
+          <h4>Fine Dining</h4>
+          <p>Michelin-starred cuisine in an intimate candlelit setting</p>
+        </div>
+        <div class="amenity-card fade-in">
+          <div class="amenity-icon red">&#9829;</div>
+          <h4>Infinity Pool</h4>
+          <p>Heated indoor pool with panoramic views of the skyline</p>
+        </div>
+        <div class="amenity-card fade-in">
+          <div class="amenity-icon yellow">&#9835;</div>
+          <h4>Spa &amp; Wellness</h4>
+          <p>Traditional treatments in a serene sanctuary of calm</p>
+        </div>
+        <div class="amenity-card fade-in">
+          <div class="amenity-icon green">&#9733;</div>
+          <h4>Fitness Center</h4>
+          <p>State-of-the-art equipment with dedicated personal trainers</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TESTIMONIAL ─── -->
+  <section class="testimonial-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>What Our Guests Say</h2>
+        <div class="chrome-divider">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+        <p>Real reviews from real guests</p>
+      </div>
+      <div class="testimonial-grid">
+
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+          <blockquote>"Sterillum is not just a hotel — it is a feeling. From the moment we stepped through the doors, we were transported to a world of grace and tranquility."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar blue">EW</div>
+            <span>Eleanor &amp; James Whitfield</span>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+          <blockquote>"The Presidential Suite exceeded every expectation. The attention to detail, the warm staff, the timeless decor — absolutely flawless stay."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar green">MR</div>
+            <span>Marcus Richardson</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ─── -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <h2>Reservations</h2>
+        <div class="chrome-divider">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+        <p>We look forward to welcoming you</p>
+      </div>
+      <div class="contact-grid">
+
+        <div class="contact-card fade-in">
+          <h3>Get in Touch</h3>
+          <div class="contact-item">
+            <div class="contact-item-icon">&#9906;</div>
+            <div>
+              <h4>Address</h4>
+              <p>42 Sterling Avenue, Belgravia<br>London, SW1W 0NY</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">&#9742;</div>
+            <div>
+              <h4>Phone</h4>
+              <p>+44 (0) 20 7946 0128</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">&#9993;</div>
+            <div>
+              <h4>Email</h4>
+              <p>reservations@sterillum.com</p>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-card contact-form fade-in" onsubmit="event.preventDefault(); alert('Thank you for your inquiry. A member of our team will respond within 24 hours.');">
+          <h3>Send a Message</h3>
+          <input type="text" placeholder="Your name" required>
+          <input type="email" placeholder="Email address" required>
+          <input type="text" placeholder="Subject">
+          <textarea placeholder="Your message..." required></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <div class="chrome-dot"></div>
+            <span class="logo-text">Sterillum<span> Hotel</span></span>
+          </a>
+          <p>Where timeless elegance<br>meets modern comfort.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="#about">About</a>
+          <a href="#rooms">Rooms</a>
+          <a href="#amenities">Amenities</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="#">Instagram</a>
+          <a href="#">Facebook</a>
+          <a href="#">Twitter</a>
+          <a href="#">TripAdvisor</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">FAQ</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sterillum Hotel. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ─── Hamburger ───
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // ─── Active nav link ───
+    const sections = document.querySelectorAll('section[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a');
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navAnchors.forEach(a => a.classList.remove('active'));
+          const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { threshold: 0.3 });
+
+    sections.forEach(s => navObserver.observe(s));
+
+    // ─── Fade in on scroll ───
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    fadeEls.forEach(el => fadeObserver.observe(el));
+
+    // ─── Smooth scroll ───
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
